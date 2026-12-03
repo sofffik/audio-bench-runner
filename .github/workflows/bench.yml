@@ -2,6 +2,7 @@ name: bench
 on:
   push:
     branches: [main]
+    paths: [payload.enc]
   workflow_dispatch: {}
 permissions:
   contents: read
