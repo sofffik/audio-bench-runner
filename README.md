@@ -1,11 +1,11 @@
-# audio-bench-runner
+# Lossless audio · benchmark runner
 
-A measurement harness, not a library. It exists so that the lossless codecs of
-[sofffik](https://github.com/sofffik) can be timed on hardware nobody has to own: each push runs the audio benchmarks for the dcxa lossless audio codec, against FLAC, WavPack and Monkey's Audio on three
-GitHub-hosted machines at once — **Windows x64, Linux x64 and Linux ARM64** — so that every speed and size figure in
-the codec repositories comes from a named CPU rather than from a laptop under load.
+Audio comparisons with FLAC, WavPack and Monkey’s Audio, plus DCXA tests.
 
-There is nothing to install or import here.
+**[DCXA measurements and usage](https://github.com/sofffik/ffmpeg-dcx/blob/main/docs/DCXA.md)**
+
+This repository runs measurement jobs through [GitHub Actions](https://github.com/sofffik/audio-bench-runner/actions).
+For software and installation instructions, use the project links below.
 
 ## Why the payload is encrypted
 
@@ -14,11 +14,9 @@ inside the job from a repository secret, because the code it measures is not pub
 being written up. The workflow in `.github/workflows/` is plain text: it unpacks the payload, runs it under a time
 limit, and uploads the output as a build artifact. Nothing is sent anywhere else.
 
-## Where the results go
+## Related projects
 
-Into the repository of the codec they belong to, next to the scripts that produced them:
-
-- **[ffmpeg-dcx](https://github.com/sofffik/ffmpeg-dcx)** — lossless video (dcxv), audio (dcxa) and 32-bit float depth (dcx), with every benchmark under `research/`
+- **[ffmpeg-dcx](https://github.com/sofffik/ffmpeg-dcx)** — lossless video (dcxv), audio (dcxa) and 32-bit float depth (dcx), with measurements under `research/`
 - **[mlcodec](https://github.com/sofffik/mlcodec)** — lossless compression for model weights, checkpoints, fine-tunes and GGUF repositories
 
 Author: Sofia Budman ([sofffik](https://github.com/sofffik)).
